@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terapi Bekam Widodo - Pengobatan Tradisional Islami</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2C5F2D;
+            --primary-light: #4A8F4C;
+            --accent: #D4AF37;
+            --dark: #1a1a1a;
+            --cream: #F8F5F0;
+            --white: #FFFFFF;
+            --shadow: rgba(44, 95, 45, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            color: var(--dark);
+            background: var(--cream);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(248, 245, 240, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(44, 95, 45, 0.1);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+            background: 
+                linear-gradient(135deg, rgba(44, 95, 45, 0.05) 0%, rgba(212, 175, 55, 0.05) 100%),
+                url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(44,95,45,0.03)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, 30px) rotate(5deg); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-subtitle {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+            display: block;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            color: #555;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-family: 'Crimson Text', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px var(--shadow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-image-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-image-container::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--accent);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-subtitle {
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .benefits-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .benefit-card {
+            background: var(--cream);
+            padding: 2.5rem;
+            border-radius: 15px;
+            transition: all 0.4s;
+            border: 1px solid rgba(44, 95, 45, 0.1);
+            animation: fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .benefit-card:nth-child(1) { animation-delay: 0.1s; }
+        .benefit-card:nth-child(2) { animation-delay: 0.2s; }
+        .benefit-card:nth-child(3) { animation-delay: 0.3s; }
+        .benefit-card:nth-child(4) { animation-delay: 0.4s; }
+        .benefit-card:nth-child(5) { animation-delay: 0.5s; }
+        .benefit-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--shadow);
+            border-color: var(--accent);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .benefit-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .benefit-description {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 5%;
+            background: 
+                linear-gradient(to bottom, rgba(44, 95, 45, 0.03) 0%, transparent 100%),
+                var(--cream);
+        }
+
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+            animation: fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .service-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+        }
+
+        .service-image-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            z-index: 1;
+        }
+
+        .service-image-placeholder p {
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .service-content {
+            padding: 2rem;
+        }
+
+        .service-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .service-description {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            color: #555;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .service-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .testimonial-card {
+            background: var(--cream);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--accent);
+            animation: fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .testimonial-card:nth-child(1) { animation-delay: 0.1s; }
+        .testimonial-card:nth-child(2) { animation-delay: 0.2s; }
+        .testimonial-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .author-info p {
+            color: #777;
+            font-size: 1rem;
+        }
+
+        .rating {
+            color: var(--accent);
+            margin-top: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 5%;
+            background: 
+                linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+        }
+
+        .contact-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .contact-info h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .contact-info p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            padding: 1rem 0;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-details li:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .contact-details a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 8px;
+            font-family: 'Crimson Text', serif;
+            font-size: 1.05rem;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Crimson Text', serif;
+        }
+
+        .submit-btn:hover {
+            background: #E5BF3F;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .services-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">Bekam Widodo</div>
+            <ul class="nav-links">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#manfaat">Manfaat</a></li>
+                <li><a href="#layanan">Layanan</a></li>
+                <li><a href="#testimoni">Testimoni</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="hero-subtitle">Pengobatan Tradisional Islami</p>
+                <h1 class="hero-title">
+                    Terapi Bekam
+                    <span>Widodo</span>
+                </h1>
+                <p class="hero-description">
+                    Metode pengobatan sunnah Nabi yang telah terbukti selama berabad-abad. 
+                    Pulihkan kesehatan Anda secara alami dengan terapi bekam profesional 
+                    yang dilakukan oleh praktisi berpengalaman dan bersertifikat.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#kontak" class="btn btn-primary">Buat Janji Sekarang</a>
+                    <a href="#layanan" class="btn btn-secondary">Lihat Layanan</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-container">
+                    <img src="img/f5ca8c4b-c4a3-4f21-a465-6a1996b1eb45.jpeg"Terapi Bekam">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="manfaat" class="benefits">
+        <div class="section-header">
+            <p class="section-subtitle">Kenapa Memilih Bekam?</p>
+            <h2 class="section-title">Manfaat Terapi Bekam</h2>
+            <p class="section-description">
+                Bekam adalah metode pengobatan yang dianjurkan dalam Islam dan telah 
+                terbukti memberikan berbagai manfaat kesehatan secara menyeluruh.
+            </p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🩸</div>
+                <h3 class="benefit-title">Detoksifikasi Darah</h3>
+                <p class="benefit-description">
+                    Membuang racun dan darah kotor dari tubuh, meningkatkan kualitas 
+                    sirkulasi darah dan kesehatan organ vital.
+                </p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💪</div>
+                <h3 class="benefit-title">Meningkatkan Imunitas</h3>
+                <p class="benefit-description">
+                    Memperkuat sistem kekebalan tubuh sehingga lebih tahan terhadap 
+                    berbagai penyakit dan infeksi.
+                </p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🧘</div>
+                <h3 class="benefit-title">Mengurangi Stres</h3>
+                <p class="benefit-description">
+                    Meredakan ketegangan otot dan pikiran, membantu mengatasi 
+                    kecemasan, insomnia, dan gangguan mood.
+                </p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">❤️</div>
+                <h3 class="benefit-title">Melancarkan Peredaran Darah</h3>
+                <p class="benefit-description">
+                    Meningkatkan aliran darah ke seluruh tubuh, mencegah penyumbatan 
+                    dan gangguan kardiovaskular.
+                </p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🦴</div>
+                <h3 class="benefit-title">Mengatasi Nyeri</h3>
+                <p class="benefit-description">
+                    Efektif mengurangi nyeri punggung, migrain, nyeri sendi, dan 
+                    berbagai keluhan nyeri kronis lainnya.
+                </p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">⚖️</div>
+                <h3 class="benefit-title">Menyeimbangkan Metabolisme</h3>
+                <p class="benefit-description">
+                    Membantu mengatur sistem pencernaan, hormon, dan metabolisme 
+                    tubuh secara keseluruhan.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="layanan" class="services">
+        <div class="section-header">
+            <p class="section-subtitle">Layanan Kami</p>
+            <h2 class="section-title">Paket Terapi Bekam</h2>
+            <p class="section-description">
+                Pilih paket terapi yang sesuai dengan kebutuhan kesehatan Anda. 
+                Semua layanan dilakukan oleh praktisi bersertifikat dengan peralatan steril.
+            </p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-image">
+                    <!-- Ganti src dengan path foto Anda -->
+                    <img src="img/bekam basah.jpeg" alt="Bekam Basah" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="service-image-placeholder" style="display: flex; flex-direction: column; align-items: center;">
+                        <span style="font-size: 5rem;"></span>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">Bekam Basah</h3>
+                    <p class="service-description">
+                        Metode bekam tradisional dengan pengeluaran darah kotor untuk 
+                        detoksifikasi maksimal.
+                    </p>
+                    <ul class="service-features">
+                        <li>Konsultasi kesehatan</li>
+                        <li>12-15 titik bekam</li>
+                        <li>Peralatan steril sekali pakai</li>
+                        <li>Terapi relaksasi</li>
+                        <li>Panduan perawatan</li>
+                    </ul>
+                    <div class="service-price">Rp 100.000</div>
+                    <a href="https://wa.me/6281359811517?text=%20WHalo%20Pakidodo,%20saya%20ingin%20pesan%20jasa%20*Bekam%20Basah*%20(Rp%20100.000)" target="_blank" class="btn btn-primary">Pesan via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image">
+                    <!-- Ganti src dengan path foto Anda -->
+                    <img src="img/bekam kering.jpeg" alt="Bekam Kering" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="service-image-placeholder" style="display: flex; flex-direction: column; align-items: center;">
+                        <span style="font-size: 5rem;"></span>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">Bekam Kering</h3>
+                    <p class="service-description">
+                        Teknik bekam tanpa sayatan, ideal untuk pemula atau yang 
+                        sensitif terhadap darah.
+                    </p>
+                    <ul class="service-features">
+                        <li>Konsultasi kesehatan</li>
+                        <li>10-12 titik bekam</li>
+                        <li>Tanpa pengeluaran darah</li>
+                        <li>Pijat refleksi ringan</li>
+                        <li>Panduan perawatan</li>
+                    </ul>
+                    <div class="service-price">Rp 100.000</div>
+                    <a href="https://wa.me/6281359811517?text=Halo%20Pak%20Widodo,%20saya%20ingin%20pesan%20jasa%20*Bekam%20Kering*%20(Rp%20100.000)" target="_blank" class="btn btn-primary">Pesan via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image">
+                    <!-- Ganti src dengan path foto Anda -->
+                    <img src="img/Kopi kesehatan.jpeg" alt="Kopi kesehatan Satrio Coffee 88" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="service-image-placeholder" style="display: flex; flex-direction: column; align-items: center;">
+                        <span style="font-size: 5rem;"></span>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3 class="service-title">Kopi Kesehatan Satrio Coffee 88</h3>
+                    <p class="service-description">
+                        Sebuah kopi kesehatan untuk meningkatkan stamina pria
+                    </p>
+                    <ul class="service-features">
+                        <li>Pesan sekaligus setelah terapi</li>
+                        <li>Gratis 1 pcs setelah 10 kali terapi</li>
+                    </ul>
+                    <div class="service-price">Rp 15.000/pcs</div>
+                    <a href="https://wa.me/6281359811517?text=Halo%20Pak%20Widodo,%20saya%20ingin%20pesan%20*Kopi%20Kesehatan%20Satrio%20Coffee%2088*%20(Rp%2015.000/pcs)" target="_blank" class="btn btn-primary">Pesan via WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimoni" class="testimonials">
+        <div class="section-header">
+            <p class="section-subtitle">Testimoni</p>
+            <h2 class="section-title">Kata Mereka</h2>
+            <p class="section-description">
+                Ribuan pasien telah merasakan manfaat terapi bekam kami. 
+                Berikut beberapa testimoni dari mereka.
+            </p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    "Alhamdulillah, setelah rutin bekam di sini, migrain yang saya derita 
+                    selama bertahun-tahun berangsur hilang. Praktisinya sangat profesional 
+                    dan ramah. Sangat direkomendasikan!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">S</div>
+                    <div class="author-info">
+                        <h4>Siti Aminah</h4>
+                        <p>Ibu Rumah Tangga</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    "Sebagai atlet, recovery tubuh sangat penting. Bekam di sini 
+                    membantu saya pulih lebih cepat dari cedera dan meningkatkan performa. 
+                    Tempat bersih dan pelayanan memuaskan!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">A</div>
+                    <div class="author-info">
+                        <h4>Ahmad Rizki</h4>
+                        <p>Atlet Profesional</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    "Awalnya ragu, tapi setelah mencoba ternyata bekam benar-benar efektif! 
+                    Nyeri punggung saya yang sudah lama hilang setelah 3x sesi. 
+                    Terima kasih Pak Wid!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">F</div>
+                    <div class="author-info">
+                        <h4>Fatimah Zahra</h4>
+                        <p>Pegawai Swasta</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontak" class="contact">
+        <div class="contact-content">
+            <div class="contact-info">
+                <h2>Hubungi Kami</h2>
+                <p>
+                    Siap untuk memulai perjalanan kesehatan Anda? Hubungi kami untuk 
+                    konsultasi gratis atau membuat janji terapi bekam.
+                </p>
+                <ul class="contact-details">
+                    <li>
+                        <span class="contact-icon">📍</span>
+                        <span>Jl. Rajawali No.32, Ngawi, Jawa Timur</span>
+                    </li>
+                    <li>
+                        <span class="contact-icon">📞</span>
+                        <a href="https://wa.me/6281359811517" target="_blank">0813-5981-1517</a>
+                    </li>
+                    <li>
+                        <span class="contact-icon">📧</span>
+                        <span>ariwidodogsc@gmail.com</span>
+                    </li>
+                    <li>
+                        <span class="contact-icon">🕐</span>
+                        <span>Senin - Minggu: 06.00 - 21.00 WIB</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input type="text" id="name" placeholder="Masukkan nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Nomor Telepon</label>
+                        <input type="tel" id="phone" placeholder="Masukkan nomor telepon" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Pesan / Keluhan</label>
+                        <textarea id="message" placeholder="Ceritakan keluhan atau pertanyaan Anda" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Kirim via WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">Bekam Widodo</div>
+            <p>
+                Terapi Bekam Profesional & Terpercaya<br>
+                Sehatkan tubuh Anda dengan cara alami sesuai Sunnah Nabi
+            </p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook">📘</a>
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="https://wa.me/6281359811517" target="_blank" aria-label="WhatsApp">💬</a>
+                <a href="#" aria-label="YouTube">📹</a>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.7;">
+                © 2025 Bekam Widodo. Semua hak dilindungi.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission - kirim ke WhatsApp
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Ambil data dari form
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+            
+            // Format pesan WhatsApp
+            const waMessage = `Halo Pak Widodo, saya ingin konsultasi terapi bekam:%0A%0A` +
+                            `Nama: ${encodeURIComponent(name)}%0A` +
+                            `No. Telepon: ${encodeURIComponent(phone)}%0A` +
+                            `Pesan/Keluhan: ${encodeURIComponent(message)}`;
+            
+            // Nomor WhatsApp tujuan (GANTI DENGAN NOMOR ANDA)
+            // Format: 62812XXXXXXXX (gunakan kode negara 62, tanpa + dan tanpa 0 di depan)
+            const waNumber = '6281359811517'; // GANTI DENGAN NOMOR WHATSAPP ANDA
+            
+            // Buka WhatsApp
+            window.open(`https://wa.me/${waNumber}?text=${waMessage}`, '_blank');
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Add scroll effect to navbar
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
